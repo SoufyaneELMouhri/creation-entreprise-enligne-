@@ -1,14 +1,5 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Form 2 - Création son support</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+@extends('layouts.app')
+@section('content')
     <div class="bg-white shadow-lg rounded-xl w-full max-w-3xl p-8">
         <h1 class="text-2xl font-bold text-blue-600 mb-6 text-center">
             Création son support
@@ -30,21 +21,31 @@
         <form id="multiStepForm" class="space-y-4">
             <!-- Step 1 -->
             <div class="step-content">
-                <div>
-                    <label class="block text-gray-700 mb-1">Nom complet</label>
-                    <input type="text" name="nom_complet"
-                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-                </div>
-                <div>
-                    <label class="block text-gray-700 mb-1">Email</label>
-                    <input type="email" name="email"
-                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-                </div>
-                <div>
-                    <label class="block text-gray-700 mb-1">Téléphone</label>
-                    <input type="tel" name="telephone"
-                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-                </div>
+                                <!-- Nom -->
+                                <div>
+                                    <label for="nom" class="block text-gray-700 mb-1">Nom</label>
+                                    <input type="text" id="nom" name="nom" required
+                                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                                </div>
+                                <!-- Prénom -->
+                                <div>
+                                    <label for="prenom" class="block text-gray-700 mb-1">Prénom</label>
+                                    <input type="text" id="prenom" name="prenom" required
+                                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                                </div>
+                                <!-- Email -->
+                                <div>
+                                    <label for="email" class="block text-gray-700 mb-1">Email</label>
+                                    <input type="email" id="email" name="email" required
+                                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                                </div>
+                        
+                                <!-- Téléphone -->
+                                <div>
+                                    <label for="telephone" class="block text-gray-700 mb-1">Téléphone</label>
+                                    <input type="tel" id="telephone" name="telephone" required
+                                        class="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                                </div>
             </div>
 
             <!-- Step 2 -->
@@ -211,35 +212,35 @@
             associeBlock.className =
                 "associe border border-gray-300 rounded-lg p-4 relative bg-gray-50";
             associeBlock.innerHTML = `
-        <button type="button" onclick="removeAssocie(this)"
-          class="absolute top-2 right-2 text-red-500 hover:text-red-700 text-lg">✖</button>
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-gray-700 mb-1">Nom</label>
-            <input type="text" name="associe_nom[]"
-              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-gray-700 mb-1">Prénom</label>
-            <input type="text" name="associe_prenom[]"
-              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-gray-700 mb-1">Type de pièce</label>
-            <input type="text" name="associe_type_piece[]"
-              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-gray-700 mb-1">Numéro de pièce</label>
-            <input type="text" name="associe_numero_piece[]"
-              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-gray-700 mb-1">Upload du fichier (optionnel)</label>
-            <input type="file" name="associe_file[]"
-              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
-          </div>
-        </div>`;
+            <button type="button" onclick="removeAssocie(this)"
+              class="absolute top-2 right-2 text-red-500 hover:text-red-700 text-lg">✖</button>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-gray-700 mb-1">Nom</label>
+                <input type="text" name="associe_nom[]"
+                  class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-1">Prénom</label>
+                <input type="text" name="associe_prenom[]"
+                  class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-1">Type de pièce</label>
+                <input type="text" name="associe_type_piece[]"
+                  class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-1">Numéro de pièce</label>
+                <input type="text" name="associe_numero_piece[]"
+                  class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-gray-700 mb-1">Upload du fichier (optionnel)</label>
+                <input type="file" name="associe_file[]"
+                  class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" />
+              </div>
+            </div>`;
             container.appendChild(associeBlock);
         });
 
@@ -247,6 +248,4 @@
             button.parentElement.remove();
         }
     </script>
-</body>
-
-</html>
+@endsection
