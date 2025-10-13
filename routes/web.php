@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\AssocieController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\CreationSocieteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::view('/form1', 'form1')->name('form1');
-
-Route::view('/form2', 'form2')->name('form2');
+Route::resource('clients',ClientController::class);
+Route::resource('associes',AssocieController::class);
+Route::resource('creation_societes',CreationSocieteController::class);

@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name', 'Laravel') }}</title>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script></head>
 <body class="bg-gray-100 min-h-screen">
     {{-- <nav class="bg-white shadow mb-8">
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">

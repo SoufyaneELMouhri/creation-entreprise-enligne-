@@ -5,7 +5,8 @@
         <div class="bg-white shadow-lg rounded-xl w-full max-w-lg p-8">
             <h1 class="text-2xl font-bold text-blue-600 mb-6 text-center">Créer avec support</h1>
 
-            <form id="form1" class="space-y-4" onsubmit="return validateForm()">
+            <form id="form1" class="space-y-4" action="{{ route('clients.store') }}" method="POST" >
+                @csrf
                 <!-- Nom -->
                 <div>
                     <label for="nom" class="block text-gray-700 mb-1">Nom</label>
