@@ -19,7 +19,8 @@ class ClientController extends Controller
      */
     public function index()
     {
-        return view('welcome');
+        $clients = Client::paginate(10);
+        return view('Clients.index', compact('clients'));
     }
 
     /**
@@ -28,9 +29,9 @@ class ClientController extends Controller
     public function create(Request $request)
     {
         if($request->has('avec_support')){
-            return view('create_avec_support');
+            return view('FormsCreateClieents.create_avec_support');
         } else{
-            return view('create_son_support');
+            return view('FormsCreateClieents.create_son_support');
         }
     }
 
@@ -98,7 +99,7 @@ class ClientController extends Controller
 
             DB::commit();
 
-            return redirect()->route('clients.index')->with('success', 'Client et société créés avec succès.');
+            return redirect('/')->with('success', 'Client et société créés avec succès.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('error', 'Erreur lors de l\'enregistrement: '.$e->getMessage());
